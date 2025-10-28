@@ -1,12 +1,16 @@
 //script file for tic tac toe game.
 const Gameboard=(function(){
     const gameBoard=[1,2,3,4,5,6,7,8,9];
+    let count=1;
     function setValue(num, value)
     {
         if(num>=0 && num<=8)
         {
             if(gameBoard[num]!=='X' && gameBoard[num]!=='O')
-        gameBoard[num]=value;
+            {gameBoard[num]=value;
+                count++;
+            }
+            
             else{
                 console.log('Already filled.');
             }
@@ -62,9 +66,14 @@ const Gameboard=(function(){
         {
             gameBoard[i]=i+1;
         }
+        count=1;
+        
+    }
+    function getCount(){
+        return count;
     }
 
-    return {setValue, getValue};
+    return {setValue, getValue, getCount};
 
 }
     
@@ -76,3 +85,19 @@ const Player=function(name, value)
 }
 player1=Player('player1', 'X');
 player2=Player('player2', 'O');
+
+const divs=[0,1,2,3,4,5,6,7,8];
+divs.forEach(boxId=>{
+    let div=document.querySelector('#b'+boxId);
+    div.addEventListener('click',()=>{
+        let count=Gameboard.getCount();
+        if(count%2==0){
+            player2.setValue(boxId, player2.value);
+            div.textContent=player2.value;
+        }
+        else{
+            player1.setValue(boxId, player1.value);
+            div.textContent=player1.value;
+        }
+    });
+})

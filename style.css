@@ -3,3 +3,40 @@
     margin:0;
     box-sizing: border-box;
 }
+body{
+    display:flex;
+    justify-content: center;
+    align-items: center;
+    height:100vh;
+    width:100%;
+}
+.container{
+    display:flex;
+    flex-direction: column;
+    gap:40px;
+    justify-content: center;
+    align-items: center;  
+    
+}
+.header{
+    font-size:50px;
+    font-weight: bolder;
+
+}
+.game-board{
+    width: 600px;
+    height:600px;
+    display:grid;
+    grid-auto-flow: column;
+    grid-template-rows: 200px 200px 200px;
+}
+.box{
+    border:3px solid black;
+    width:200px;
+    height:200px;
+    font-size: 50px;
+    font-weight: bolder;
+    display:flex;
+    align-items: center;
+    justify-content:center;
+}
