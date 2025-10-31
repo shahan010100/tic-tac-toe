@@ -6,7 +6,7 @@ const Gameboard=(function(){
     {
         if(num>=0 && num<=8)
         {
-            if(gameBoard[num]!=='X' && gameBoard[num]!=='O')
+            if(typeof gameBoard[num]==='number')
             {gameBoard[num]=value;
                 count++;
             }
@@ -56,6 +56,7 @@ const Gameboard=(function(){
             if(tie===false)
             {
                 console.log('game is draw!');
+                reset();
             }
         }
 
@@ -67,6 +68,9 @@ const Gameboard=(function(){
             gameBoard[i]=i+1;
         }
         count=1;
+        let divs=document.querySelectorAll('.game-board div');
+        
+        divs.forEach(div=>div.textContent='');
         
     }
     function getCount(){
@@ -92,12 +96,16 @@ divs.forEach(boxId=>{
     div.addEventListener('click',()=>{
         let count=Gameboard.getCount();
         if(count%2==0){
+            if(div.textContent!=='X')
+            {div.textContent=player2.value;}
             player2.setValue(boxId, player2.value);
-            div.textContent=player2.value;
+            
         }
         else{
+            if(div.textContent!=='O')
+            {div.textContent=player1.value;}
             player1.setValue(boxId, player1.value);
-            div.textContent=player1.value;
+            
         }
     });
 })
