@@ -29,7 +29,7 @@ const Gameboard=(function(){
         }
     }
     function whoWins(currentValue){
-        
+        const gameStatus=document.querySelector('.game-status');
         if((gameBoard[0]===gameBoard[1] && gameBoard[1]===gameBoard[2])
             ||(gameBoard[3]===gameBoard[4] && gameBoard[4]===gameBoard[5])
             ||(gameBoard[6]===gameBoard[7] && gameBoard[7]===gameBoard[8])
@@ -42,12 +42,14 @@ const Gameboard=(function(){
                 if(currentValue=='X')
                     {
                         console.log('player1 wins!');
-                        reset();
+                        gameStatus.textContent='Game Over ! Player 1 Wins!';
+                        
                     }
                 else
                 {
                     console.log('player2 wins!');
-                    reset();
+                    gameStatus.textContent='Game Over ! Player 2 Wins!';
+                    
                 }                
             }
             else{
@@ -56,7 +58,8 @@ const Gameboard=(function(){
             if(tie===false)
             {
                 console.log('game is draw!');
-                reset();
+                gameStatus.textContent='Game Over ! No one wins!';
+                
             }
         }
 
@@ -77,7 +80,7 @@ const Gameboard=(function(){
         return count;
     }
 
-    return {setValue, getValue, getCount};
+    return {setValue, getValue, getCount, reset};
 
 }
     
@@ -90,9 +93,14 @@ const Player=function(name, value)
 player1=Player('player1', 'X');
 player2=Player('player2', 'O');
 
+function display(){
+
 const divs=[0,1,2,3,4,5,6,7,8];
 divs.forEach(boxId=>{
     let div=document.querySelector('#b'+boxId);
+    div.classList.add('gameStart');
+    let gameStatus=document.querySelector('.game-status');
+    gameStatus.textContent='Game Started!'
     div.addEventListener('click',()=>{
         let count=Gameboard.getCount();
         if(count%2==0){
@@ -100,12 +108,23 @@ divs.forEach(boxId=>{
             {div.textContent=player2.value;}
             player2.setValue(boxId, player2.value);
             
+            
         }
         else{
             if(div.textContent!=='O')
             {div.textContent=player1.value;}
             player1.setValue(boxId, player1.value);
+            gameStatus.textContent='Game is going on ......'
             
         }
     });
 })
+}
+const startBtn=document.querySelector('#start');
+startBtn.addEventListener('click', ()=>{display(); Gameboard.reset();
+    const resetBtn=document.querySelector('#restart');
+resetBtn.addEventListener('click', ()=>{const gameStatus=document.querySelector('.game-status');
+    gameStatus.textContent='Game RESTARTED!';
+    Gameboard.reset();
+});
+});

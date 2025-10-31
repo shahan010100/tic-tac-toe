@@ -45,5 +45,33 @@ body{
     justify-content: center;
     align-items: center;
     border-radius: 20px;
-    background-color: aliceblue;
+    background-color: rgb(132, 132, 132);
+}
+.btns{
+    width:100%;
+    display:flex;
+    justify-content: space-around;
+}
+.btn{
+    font-family:'Courier New', Courier, monospace;
+    font-size:30px;
+    padding:15px;
+    font-weight:bold;
+    border-radius: 20px;
+    border:none;
+    background-color: rgba(44, 41, 41, 0.577);
+    color:white;
+}
+.btn:active{
+    background-color: rgba(23, 21, 21, 0.812);
+}
+.gameStart{
+    background-color: white;
+}
+.game-status{
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 30px;
+    font-weight: bolder;
+    color:white;
+    height:30px;
 }
